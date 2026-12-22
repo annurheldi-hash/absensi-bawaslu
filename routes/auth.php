@@ -24,8 +24,7 @@ Route::get('/register', function () {
 Route::get('/login', [AuthenticatedSessionController::class, 'create'])
     ->name('login'); // middleware('guest') dihapus
 
-Route::post('/login', [AuthenticatedSessionController::class, 'store'])
-    ->name('login');
+Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 
 // ============================================
 // LOGOUT
