@@ -111,7 +111,7 @@
             position: absolute;
             z-index: -1;
             inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 52 90'%3E%3Cpath d='M26 0V15L52 30V60L26 75V90M26 15L0 30V60L26 75' fill='none' stroke='%23ffffff' stroke-opacity='.20  ' stroke-width='1'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 52 90'%3E%3Cpath d='M26 0V15L52 30V60L26 75V90M26 15L0 30V60L26 75' fill='none' stroke='%23ffffff' stroke-opacity='.20' stroke-width='1'/%3E%3C/svg%3E");
             background-size: 78px 135px;
             background-position: top left;
             -webkit-mask-image: radial-gradient(circle at 0% 0%, #000 0%, transparent 55%);
@@ -209,7 +209,8 @@
             height: 100%;
             min-height: 0;
             box-sizing: border-box;
-            overflow: hidden;
+            overflow-y: auto; /* <- diperbaiki: bisa di-scroll saat konten meluap */
+            overflow-x: hidden;
 
             padding: clamp(24px, 4vw, 58px);
 
@@ -543,7 +544,7 @@
         @media (max-width: 768px) {
             .login-shell {
                 grid-template-columns: 1fr;
-                grid-template-rows: 30% 70%;
+                grid-template-rows: auto 1fr; /* <- diperbaiki: auto agar tidak terpotong */
                 height: 100vh;
                 height: 100dvh;
                 padding: 9px !important;
@@ -551,7 +552,7 @@
             }
 
             .brand-panel {
-                height: 100%;
+                height: auto;
                 min-height: 0;
                 flex-direction: row;
                 align-items: center;
@@ -582,10 +583,12 @@
             }
 
             .form-panel {
-                height: 100%;
+                height: auto;
                 min-height: 0;
                 padding: 15px 22px;
                 border-radius: 0 0 12px 12px !important;
+                align-items: flex-start; /* <- mulai dari atas agar tidak terpotong */
+                overflow-y: auto;        /* <- scroll bila error muncul */
             }
 
             .login-card {
@@ -613,7 +616,7 @@
 
         @media (max-width: 768px) and (max-height: 700px) {
             .login-shell {
-                grid-template-rows: 25% 75%;
+                grid-template-rows: auto 1fr;
                 padding: 7px !important;
             }
 
